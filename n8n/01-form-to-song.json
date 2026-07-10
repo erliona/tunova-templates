@@ -18,8 +18,12 @@
               "fieldType": "dropdown",
               "fieldOptions": {
                 "values": [
-                  { "option": "No" },
-                  { "option": "Yes" }
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Yes"
+                  }
                 ]
               }
             }
@@ -29,7 +33,10 @@
       },
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.2,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "id": "11111111-1111-4111-8111-111111111111",
       "name": "On form submission",
       "webhookId": "tunova-song-form"
@@ -42,12 +49,15 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"prompt\": {{ JSON.stringify($json.Prompt) }},\n  \"instrumental\": {{ $json.Instrumental === 'Yes' }}\n}",
+        "jsonBody": "={\n  \"prompt\": {{ JSON.stringify($json.Prompt) }},\n  \"make_instrumental\": {{ $json.Instrumental === 'Yes' }}\n}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [220, 0],
+      "position": [
+        220,
+        0
+      ],
       "id": "22222222-2222-4222-8222-222222222222",
       "name": "Tunova: start generation",
       "credentials": {
@@ -64,7 +74,10 @@
       },
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
-      "position": [440, 0],
+      "position": [
+        440,
+        0
+      ],
       "id": "33333333-3333-4333-8333-333333333333",
       "name": "Wait for render (~2 min)",
       "webhookId": "tunova-song-wait"
@@ -78,7 +91,10 @@
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [660, 0],
+      "position": [
+        660,
+        0
+      ],
       "id": "44444444-4444-4444-8444-444444444444",
       "name": "Tunova: get result",
       "credentials": {
@@ -116,26 +132,63 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [880, 0],
+      "position": [
+        880,
+        0
+      ],
       "id": "55555555-5555-4555-8555-555555555555",
       "name": "Your track"
     }
   ],
   "connections": {
     "On form submission": {
-      "main": [[{ "node": "Tunova: start generation", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Tunova: start generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Tunova: start generation": {
-      "main": [[{ "node": "Wait for render (~2 min)", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Wait for render (~2 min)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Wait for render (~2 min)": {
-      "main": [[{ "node": "Tunova: get result", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Tunova: get result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Tunova: get result": {
-      "main": [[{ "node": "Your track", "type": "main", "index": 0 }]]
+      "main": [
+        [
+          {
+            "node": "Your track",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "settings": { "executionOrder": "v1" },
+  "settings": {
+    "executionOrder": "v1"
+  },
   "pinData": {},
   "meta": {}
 }
