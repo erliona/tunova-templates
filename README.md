@@ -6,12 +6,14 @@ Drop-in workflows that generate **Suno AI music (v5.5)** with the [Tunova API](h
 
 ## n8n
 
-Two importable workflows in [`/n8n`](./n8n) — they use the core **HTTP Request** node, so they run on **any n8n** (Cloud or self-hosted), no community node required.
+Four importable workflows in [`/n8n`](./n8n) — they use the core **HTTP Request** node, so they run on **any n8n** (Cloud or self-hosted), no community node required.
 
 | Template | What it does |
 |---|---|
 | [`01-form-to-song.json`](./n8n/01-form-to-song.json) | A hosted form → generates a song from the prompt → returns the audio URL. Great for a personalized-song page. |
 | [`02-webhook-to-song.json`](./n8n/02-webhook-to-song.json) | `POST /generate-song` webhook with `{ "prompt": "..." }` → responds with the finished `audio_url`. A drop-in music-generation endpoint for your app. |
+| [`03-playlist-to-telegram.json`](./n8n/03-playlist-to-telegram.json) | Batch-generates a whole playlist (theme → N varied tracks) and sends each finished track to a Telegram chat. One failed render never breaks the batch — it auto-refunds while the rest arrive. |
+| [`04-ambient-mix-factory.json`](./n8n/04-ambient-mix-factory.json) | Scheduled ambient long-mix factory: every morning renders a set of seamless instrumental tracks and assembles an M3U playlist + JSON manifest (URLs + runtime) ready for ffmpeg/Creatomate — the music step for hours-long ambience videos. |
 
 ### Setup (once)
 
@@ -20,7 +22,7 @@ Two importable workflows in [`/n8n`](./n8n) — they use the core **HTTP Request
    - **Name:** `X-API-Key`
    - **Value:** your Tunova key (`sk_live_…`)
 3. On both **Tunova** HTTP nodes, select that credential.
-4. Activate the workflow.
+4. Activate the workflow. (`03` also needs a **Telegram** credential — a bot token from @BotFather — and your chat id in *Playlist config*.)
 
 ### How it works
 
